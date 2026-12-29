@@ -6,10 +6,12 @@ interface CardProps {
     footer: React.JSX.Element | string, 
     content: string,
     backContent?: string,
-    pills?: string[]
+    pills?: string[],
+    link?: string,
+    linkLabel?: string
 }
 
-const Card: React.FC<CardProps> = ({ Heading, content, footer, backContent, pills }) => {
+const Card: React.FC<CardProps> = ({ Heading, content, footer, backContent, pills, link, linkLabel = 'View on GitHub' }) => {
     const [isFlipped, setIsFlipped] = useState(false);
     const [isTouched, setIsTouched] = useState(false);
 
@@ -36,6 +38,17 @@ const Card: React.FC<CardProps> = ({ Heading, content, footer, backContent, pill
                         <div className="pills">
                             {pills?.map(pill => <span key={pill} className="pill">{pill}</span>)}
                         </div>
+                        {link && (
+                            <a
+                                className="btn"
+                                href={link}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(e) => e.stopPropagation()}
+                            >
+                                {linkLabel}
+                            </a>
+                        )}
                     </div>
                 </div>
             </div>
