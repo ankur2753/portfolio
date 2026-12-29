@@ -51,6 +51,12 @@
   margin-top: 10px;
 }
 
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .pill {
   background: var(--linear-gradient);
   padding: 4px 10px;

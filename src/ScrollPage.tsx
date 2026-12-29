@@ -5,6 +5,7 @@ import NavigationBar from './components/NavigationBar';
 import ResumeSection from './pages/ResumeSection';
 import ProjectSection from './pages/ProjectSection';
 import ExperienceSection from './pages/ExperienceSection';
+import GameSection from './pages/GameSection';
 const ScrollPage: React.FC = () => {
     return (
         <div className="scroll-page">
@@ -26,6 +27,9 @@ const ScrollPage: React.FC = () => {
             </Section>
             <Section className='short' id='projects'>
                 <ProjectSection />
+            </Section>
+            <Section className='short' id='games'>
+                <GameSection />
             </Section>
         </div>
     );

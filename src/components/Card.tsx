@@ -8,10 +8,22 @@ interface CardProps {
     backContent?: string,
     pills?: string[],
     link?: string,
-    linkLabel?: string
+    linkLabel?: string,
+    secondaryLink?: string,
+    secondaryLinkLabel?: string
 }
 
-const Card: React.FC<CardProps> = ({ Heading, content, footer, backContent, pills, link, linkLabel = 'View on GitHub' }) => {
+const Card: React.FC<CardProps> = ({
+    Heading,
+    content,
+    footer,
+    backContent,
+    pills,
+    link,
+    linkLabel = 'View on GitHub',
+    secondaryLink,
+    secondaryLinkLabel = 'GitHub'
+}) => {
     const [isFlipped, setIsFlipped] = useState(false);
     const [isTouched, setIsTouched] = useState(false);
 
@@ -38,16 +50,31 @@ const Card: React.FC<CardProps> = ({ Heading, content, footer, backContent, pill
                         <div className="pills">
                             {pills?.map(pill => <span key={pill} className="pill">{pill}</span>)}
                         </div>
-                        {link && (
-                            <a
-                                className="btn"
-                                href={link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={(e) => e.stopPropagation()}
-                            >
-                                {linkLabel}
-                            </a>
+                        {(link || secondaryLink) && (
+                            <div className="card-links">
+                                {link && (
+                                    <a
+                                        className="btn"
+                                        href={link}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        {linkLabel}
+                                    </a>
+                                )}
+                                {secondaryLink && (
+                                    <a
+                                        className="btn"
+                                        href={secondaryLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        {secondaryLinkLabel}
+                                    </a>
+                                )}
+                            </div>
                         )}
                     </div>
                 </div>

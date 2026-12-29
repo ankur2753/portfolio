@@ -1,13 +1,17 @@
 import React from 'react';
 import './DirectionButton.css';
 
-const DirectionButton: React.FC<{ text: string, to: string }> = ({ text, to }) => {
+interface DirectionButtonProps {
+    text: string;
+    to: string;
+    onClick?: () => void;
+}
+
+const DirectionButton: React.FC<DirectionButtonProps> = ({ text, to, onClick }) => {
     return (
-        <button className="button">
-            <a href={to}>
-                {text}
-            </a>
-        </button>
+        <a className="button" href={to} onClick={onClick}>
+            {text}
+        </a>
     );
 };
 

@@ -12,10 +12,11 @@ const NavigationBar = () => {
                 <span></span>
             </div>
             <nav className={isOpen ? "open" : ""}>
-                <DirectionButton to='#home' text='Home' />
-                <DirectionButton to='#about' text='About Me' />
-                <DirectionButton to='#projects' text='Projects' />
-                <DirectionButton to='#experience' text='Experience' />
+                <DirectionButton to='#home' text='Home' onClick={() => setIsOpen(false)} />
+                <DirectionButton to='#about' text='About Me' onClick={() => setIsOpen(false)} />
+                <DirectionButton to='#experience' text='Experience' onClick={() => setIsOpen(false)} />
+                <DirectionButton to='#projects' text='Projects' onClick={() => setIsOpen(false)} />
+                <DirectionButton to='#games' text='Games' onClick={() => setIsOpen(false)} />
             </nav>
         </div>
     )
