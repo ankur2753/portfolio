@@ -12,9 +12,9 @@ const GameSection: React.FC = () => {
             <div className='games-container'>
                 <Card
                     Heading="One Button Game (Dice Defense)"
-                    content='One-button 2D grid survival game where every die roll swaps your auto-weapon.'
-                    footer={'In Development'}
-                    backContent='Press one button (or Space) to roll a die and switch between Pea Shooter, Machine Gun, Spinning Sword, Bubblegum, Laser Beam, and Nova Burst while colorful enemy dots close in.'
+                    content='One-button 2D grid survival game with auto-swapping weapons, gyro tilt, and fragile pickups.'
+                    footer={'Playable'}
+                    backContent='Press Space or touch the grid to fire while weapons swap via a weighted die meter (drains slowly idle, fast when firing). Release Fire near health, shield, and 2x pickups so you do not break them. Phones use gyro tilt; enemies hunt with Pac-Man style roles.'
                     pills={['TypeScript', 'React', 'Canvas', 'Vite']}
                     link='https://ankur2753.github.io/one-button-game/'
                     linkLabel='Play Live'
